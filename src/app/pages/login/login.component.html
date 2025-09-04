@@ -1,0 +1,57 @@
+
+
+<div class="max-w-md mx-auto mt-10 bg-white dark:bg-neutral-900 p-6 rounded-xl shadow-md border border-gray-200 dark:border-neutral-700">
+  <!-- Success Toast -->
+  <div
+    *ngIf="successMessage"
+    class="mb-4 bg-green-500 text-white px-4 py-2 rounded shadow"
+    role="alert"
+  >
+    {{ successMessage }}
+    <button (click)="successMessage=''" class="float-right font-bold">X</button>
+  </div>
+
+  <!-- Error Toast -->
+  <div
+    *ngIf="errorMessage"
+    class="mb-4 bg-red-500 text-white px-4 py-2 rounded shadow"
+    role="alert"
+  >
+    {{ errorMessage }}
+    <button (click)="errorMessage=''" class="float-right font-bold">X</button>
+  </div>
+
+  <h2 class="text-2xl font-bold text-gray-800 dark:text-white text-center mb-4">Login in your account</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="space-y-4">
+      <!-- Name -->
+
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-medium dark:text-white mb-1">Email</label>
+        <input type="email" id="email" formControlName="email"
+               class="w-full border border-gray-300 dark:border-neutral-600 dark:bg-neutral-800 dark:text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:ring-blue-500">
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-medium dark:text-white mb-1">Password</label>
+        <input type="password" id="password" formControlName="password"
+               class="w-full border border-gray-300 dark:border-neutral-600 dark:bg-neutral-800 dark:text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring focus:ring-blue-500">
+      </div>
+
+
+
+
+
+      <!-- Submit -->
+      <button type="submit"
+              [disabled]="loginForm.invalid"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg text-sm font-medium focus:ring-2 focus:ring-blue-500 disabled:opacity-50">
+        Connexion
+      </button>
+    </div>
+  </form>
+</div>

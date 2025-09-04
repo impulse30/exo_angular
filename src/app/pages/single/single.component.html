@@ -1,0 +1,36 @@
+<div class="max-w-lg mx-auto mt-10 bg-white dark:bg-neutral-900 p-6 rounded-xl shadow-md border border-gray-200 dark:border-neutral-700">
+  <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+    Détails de la catégorie
+  </h2>
+
+  <div *ngIf="category; else loading">
+    <p class="mb-2">
+      <span class="font-semibold">ID :</span> {{ category.id }}
+    </p>
+    <p class="mb-2">
+      <span class="font-semibold">Nom :</span> {{ category.name }}
+    </p>
+    <p class="mb-2">
+      <span class="font-semibold">Description :</span> {{ category.description }}
+    </p>
+
+    <div class="mt-6 flex space-x-3">
+      <button
+        class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600"
+        [routerLink]="['/edit', category.id]"
+      >
+        Modifier
+      </button>
+      <button
+        class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+        (click)="deleteCategory(category.id)"
+      >
+        Supprimer
+      </button>
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <p class="text-gray-500">Chargement...</p>
+  </ng-template>
+</div>
